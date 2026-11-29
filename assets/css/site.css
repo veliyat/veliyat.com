@@ -1952,26 +1952,32 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 }
 /* ==== Revision 2, round 3 (brief v39): mustard accent, matched to the portrait ==== */
 /* --color-accent is for text, lines and outlines (deep ochre in light mode, so it stays readable).
-   --color-fill is for filled shapes such as buttons: bright mustard with dark text in both modes. */
+   --color-fill is for filled shapes such as buttons: deep mustard with dark text in both modes.
+   Shade (Ravi, 29 Nov): one step darker than the shirt, #c88a2c, so it stays calm. */
 :root {
-  --color-accent: #8a5a00;
-  --color-accent-subtle: rgba(224, 160, 64, 0.16);
+  --color-accent: #7a4f00;
+  --color-accent-subtle: rgba(200, 138, 44, 0.16);
   --color-on-accent: #1a1205;
-  --color-fill: #e0a040;
+  --color-fill: #c88a2c;
   --color-on-fill: #1a1205;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-accent: #e8b04a;
-    --color-accent-subtle: rgba(232, 176, 74, 0.12);
+    --color-accent: #d4952f;
+    --color-accent-subtle: rgba(212, 149, 47, 0.12);
     --color-on-accent: #1a1205;
-    --color-fill: #e8b04a;
+    --color-fill: #d4952f;
     --color-on-fill: #1a1205;
   }
 }
 .skip-link,
 .btn-primary,
+.card:hover .card-icon,
 .card:focus-visible .card-icon { background: var(--color-fill); color: var(--color-on-fill); }
+/* Reduced motion: cards keep their border highlight but do not rise */
+@media (prefers-reduced-motion: reduce) {
+  .card:hover, .card:focus-visible, .project-card:hover, .project-card:focus-visible, .video-card:hover, .video-card:focus-visible, .repo-card:focus-visible, .next-card:focus-visible { transform: none; }
+}
 /* Home door links ("See engineering work" and the others): plain text links in the accent colour, no fill, no outline, no underline.
    On hover and focus only the arrow slides a few pixels. */
 .door .door-cta { background: transparent; border: 0; padding: 0; border-radius: 0; color: var(--color-accent); }
@@ -1979,15 +1985,18 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 .door .door-cta .card-arrow { transition: transform var(--duration-fast) ease; }
 .door:hover .door-cta .card-arrow, .door:focus-visible .door-cta .card-arrow { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { .door .door-cta .card-arrow { transition: none; } .door:hover .door-cta .card-arrow, .door:focus-visible .door-cta .card-arrow { transform: none; } }
-.btn-primary.btn-hero { box-shadow: 0 6px 16px -6px rgba(176, 112, 32, 0.55); }
-.btn-primary.btn-hero:hover { box-shadow: 0 10px 22px -8px rgba(176, 112, 32, 0.7); }
+.btn-primary.btn-hero { box-shadow: 0 6px 16px -6px rgba(150, 100, 25, 0.5); }
+.btn-primary.btn-hero:hover { box-shadow: 0 10px 22px -8px rgba(150, 100, 25, 0.65); }
 @media (prefers-color-scheme: dark) {
   .btn-primary.btn-hero { box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.7); }
   .btn-primary.btn-hero:hover { box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.8); }
 }
-/* 404 terminal card (always dark) */
-.nf-prompt, .nf-status { color: #e8b04a; }
-.nf-cursor { background: #e8b04a; }
+/* 404 terminal card (always dark): warm neutral greys instead of the old teal-tinted ones */
+.nf-term { background: #141210; }
+.nf-term-bar { background: #1d1a16; }
+.nf-term-body { color: #d6d0c6; }
+.nf-prompt, .nf-status { color: #d4952f; }
+.nf-cursor { background: #d4952f; }
 /* Print stays black and white: the print rules above set --color-accent to black */
 @media print { :root { --color-accent: #000000; --color-fill: #ffffff; --color-on-fill: #000000; } }
 /* Home bands ("Problems I solved", "Contact"): a soft mustard tint instead of grey */
