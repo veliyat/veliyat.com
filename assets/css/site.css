@@ -2002,3 +2002,16 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 /* Home bands ("Problems I solved", "Contact"): a soft mustard tint instead of grey */
 :root { --color-band: #f7ecd6; }
 @media (prefers-color-scheme: dark) { :root { --color-band: #1c160b; } }
+/* ==== Revision 2, round 3: recommendations on Home (brief v40) ==== */
+.quotes .quote-list { display: grid; gap: var(--space-6); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
+@media (min-width: 56rem) { .quotes .quote-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); } }
+.quote { display: flex; flex-direction: column; height: 100%; margin: 0; padding-top: var(--space-4); border-top: 2px solid var(--color-fill); }
+.quote blockquote { margin: 0; }
+.quote blockquote p { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--color-text); }
+.quote figcaption { display: flex; flex-direction: column; gap: 0.1rem; margin-top: auto; padding-top: var(--space-4); }
+.quote-name { font-weight: 700; color: var(--color-text-bold); }
+.quote-role, .quote-rel { font-size: var(--text-small); color: var(--color-muted); }
+.quote-more { margin: var(--space-5) 0 0; font-weight: 600; }
+.quote-more a { color: var(--color-accent); text-decoration: none; }
+.quote-more a:hover, .quote-more a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+.fightrons + .quotes { border-top: 0; padding-top: 0; }
