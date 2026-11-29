@@ -1950,3 +1950,46 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
   .xp-list { margin-left: 6pt; }   /* the timeline dots sit half outside the line: keep them inside the printable area */
   .proj-list { padding-right: 1pt; } /* keep the right-hand cards' right border inside the printable area */
 }
+/* ==== Revision 2, round 3 (brief v39): mustard accent, matched to the portrait ==== */
+/* --color-accent is for text, lines and outlines (deep ochre in light mode, so it stays readable).
+   --color-fill is for filled shapes such as buttons: bright mustard with dark text in both modes. */
+:root {
+  --color-accent: #8a5a00;
+  --color-accent-subtle: rgba(224, 160, 64, 0.16);
+  --color-on-accent: #1a1205;
+  --color-fill: #e0a040;
+  --color-on-fill: #1a1205;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-accent: #e8b04a;
+    --color-accent-subtle: rgba(232, 176, 74, 0.12);
+    --color-on-accent: #1a1205;
+    --color-fill: #e8b04a;
+    --color-on-fill: #1a1205;
+  }
+}
+.skip-link,
+.btn-primary,
+.card:focus-visible .card-icon { background: var(--color-fill); color: var(--color-on-fill); }
+/* Home door links ("See engineering work" and the others): plain text links in the accent colour, no fill, no outline, no underline.
+   On hover and focus only the arrow slides a few pixels. */
+.door .door-cta { background: transparent; border: 0; padding: 0; border-radius: 0; color: var(--color-accent); }
+.door:hover .door-cta, .door:focus-visible .door-cta { background: transparent; color: var(--color-accent); text-decoration: none; }
+.door .door-cta .card-arrow { transition: transform var(--duration-fast) ease; }
+.door:hover .door-cta .card-arrow, .door:focus-visible .door-cta .card-arrow { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .door .door-cta .card-arrow { transition: none; } .door:hover .door-cta .card-arrow, .door:focus-visible .door-cta .card-arrow { transform: none; } }
+.btn-primary.btn-hero { box-shadow: 0 6px 16px -6px rgba(176, 112, 32, 0.55); }
+.btn-primary.btn-hero:hover { box-shadow: 0 10px 22px -8px rgba(176, 112, 32, 0.7); }
+@media (prefers-color-scheme: dark) {
+  .btn-primary.btn-hero { box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.7); }
+  .btn-primary.btn-hero:hover { box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.8); }
+}
+/* 404 terminal card (always dark) */
+.nf-prompt, .nf-status { color: #e8b04a; }
+.nf-cursor { background: #e8b04a; }
+/* Print stays black and white: the print rules above set --color-accent to black */
+@media print { :root { --color-fill: #ffffff; --color-on-fill: #000000; } }
+/* Home bands ("Problems I solved", "Contact"): a soft mustard tint instead of grey */
+:root { --color-band: #f7ecd6; }
+@media (prefers-color-scheme: dark) { :root { --color-band: #1c160b; } }
