@@ -1904,7 +1904,7 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 
 /* Phones and tablets (below 56rem): stages stacked, fixed height so the loop line can run beside Design to Implement */
 @media (max-width: 55.99rem) {
-  .addie { --stage-h: 5.25rem; position: relative; padding-right: 2.25rem; }
+  .addie { --stage-h: 5.5rem; position: relative; padding-right: 2.25rem; }
   .addie-stage { height: var(--stage-h); justify-content: center; }
   .addie-loop-row { position: static; }
   .addie-loop {
@@ -1947,4 +1947,6 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
   .proj-name { font-size: 10pt; }
   .proj-meta { font-size: 8.5pt; }
   .proj-foot { padding-top: 3pt; }
+  .xp-list { margin-left: 6pt; }   /* the timeline dots sit half outside the line: keep them inside the printable area */
+  .proj-list { padding-right: 1pt; } /* keep the right-hand cards' right border inside the printable area */
 }
