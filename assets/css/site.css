@@ -1989,7 +1989,7 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 .nf-prompt, .nf-status { color: #e8b04a; }
 .nf-cursor { background: #e8b04a; }
 /* Print stays black and white: the print rules above set --color-accent to black */
-@media print { :root { --color-fill: #ffffff; --color-on-fill: #000000; } }
+@media print { :root { --color-accent: #000000; --color-fill: #ffffff; --color-on-fill: #000000; } }
 /* Home bands ("Problems I solved", "Contact"): a soft mustard tint instead of grey */
 :root { --color-band: #f7ecd6; }
 @media (prefers-color-scheme: dark) { :root { --color-band: #1c160b; } }
