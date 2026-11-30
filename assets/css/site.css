@@ -2041,7 +2041,7 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 /* Phones and tablets */
 @media (max-width: 63.99rem) {
   .path-lane-label { display: none; }
-  .path-roles { position: relative; display: grid; gap: var(--space-4); padding-left: 1.5rem; }
+  .path-roles { position: relative; display: flex; flex-direction: column-reverse; gap: var(--space-4); padding-left: 1.5rem; }   /* newest first on phones (Ravi, 30 Nov) */
   .path-roles::before { content: ""; position: absolute; left: calc(0.4rem - 1px); top: 0.5rem; bottom: 0.5rem; width: 4px; border-radius: 2px; background: var(--color-rule); }
   .path-role { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); align-items: baseline; }
   .path-role::before { content: ""; position: absolute; left: -1.5rem; top: 0.35rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid var(--color-bg); box-sizing: content-box; transform: translateX(-1px); }
@@ -2060,16 +2060,16 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
   .path-tag { display: none; }
   .path-lane-label { grid-column: 1; position: absolute; left: 0; transform: translateY(-50%); }
   .path-lane-eng { top: 6.5rem; }
-  .path-lane-teach { top: 12.5rem; }
+  .path-lane-teach { top: 14rem; }
   .path-roles {
     grid-column: 2; position: relative;
     display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 0.5rem;
-    grid-template-rows: 6rem 1rem 5rem 1rem 5rem;
+    grid-template-rows: 6rem 1rem 6.5rem 1rem 5rem;
   }
   /* the two lane lines, in their colours, at the middle of rows 2 and 4 */
   .path-roles::before, .path-roles::after { content: ""; position: absolute; left: -0.25rem; right: 0; height: 4px; border-radius: 2px; }
   .path-roles::before { top: calc(6.5rem - 2px); background: var(--lane-eng); }
-  .path-roles::after { top: calc(12.5rem - 2px); background: var(--lane-teach); }
+  .path-roles::after { top: calc(14rem - 2px); background: var(--lane-teach); }
   .path-role { grid-column: var(--col); display: flex; flex-direction: column; padding-left: 1.1rem; }
   .path-role::before {                                   /* the dot */
     content: ""; position: absolute; left: 0; width: 0.8rem; height: 0.8rem; border-radius: 50%;
@@ -2101,6 +2101,7 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
   .path-roles { column-gap: 0.25rem; }
   .lane-both { padding-left: 1rem; }
   .path-years { font-size: 0.8125rem; white-space: nowrap; }
+  .path-org { font-size: 0.9375rem; }
   .path-now .path-years { white-space: normal; }   /* last column: "2025 – present" may wrap */
 }
 @media (min-width: 64rem) { .path-more { margin-top: var(--space-6); } }
