@@ -2024,7 +2024,7 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 .path .path-chart { position: relative; margin-top: var(--space-6); }
 .path-roles { margin: 0; padding: 0; list-style: none; }
 .path-role { position: relative; }
-.path-org { font-weight: 700; line-height: 1.3; color: var(--color-text-bold); }
+.path-org { font-weight: 500; line-height: 1.3; color: var(--color-text-bold); }   /* medium, so the lanes lead (Ravi, 30 Nov) */
 .path-years { font-size: 0.875rem; color: var(--color-muted); }
 .path-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; }
 .lane-eng .path-tag, .lane-both .path-tag { color: var(--color-accent); }
@@ -2063,7 +2063,7 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
   .path-lane-teach { top: 14rem; }
   .path-roles {
     grid-column: 2; position: relative;
-    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 0.5rem;
+    display: grid; grid-template-columns: minmax(0, 0.8fr) repeat(6, minmax(0, 1.12fr)) minmax(0, 1.05fr); column-gap: 1rem;   /* the six middle roles get more room (Ravi, 30 Nov) */
     grid-template-rows: 6rem 1rem 6.5rem 1rem 5rem;
   }
   /* the two lane lines, in their colours, at the middle of rows 2 and 4 */
@@ -2084,9 +2084,9 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
   /* Both: a bar from the Engineering line (mustard) to the Teaching line (ink), text beside it */
   .lane-both { grid-row: 2 / 5; justify-content: center; }
   .lane-both::before { top: calc(0.5rem - 0.4rem); background: var(--lane-eng); }
-  .lane-both::after {
-    content: ""; position: absolute; left: calc(0.4rem - 3px); top: 0.5rem; bottom: 0.5rem; width: 6px; border-radius: 3px;
-    background: linear-gradient(var(--lane-eng) 50%, var(--lane-teach) 50%);   /* split, not a blend: both at the same time */
+  .lane-both::after {                                   /* Morse code "BOTH", read top to bottom: mustard marks above the middle, ink below */
+    content: ""; position: absolute; left: calc(0.4rem - 1.5px); top: calc(0.5rem + 0.75rem); bottom: calc(0.5rem + 0.75rem); width: 3px;
+    background: linear-gradient(to bottom, transparent 0.00%, var(--lane-eng) 0.00% 7.69%, transparent 7.69%, transparent 10.26%, var(--lane-eng) 10.26% 12.82%, transparent 12.82%, transparent 15.38%, var(--lane-eng) 15.38% 17.95%, transparent 17.95%, transparent 20.51%, var(--lane-eng) 20.51% 23.08%, transparent 23.08%, transparent 30.77%, var(--lane-eng) 30.77% 38.46%, transparent 38.46%, transparent 41.03%, var(--lane-eng) 41.03% 48.72%, transparent 48.72%, transparent 51.28%, var(--lane-teach) 51.28% 58.97%, transparent 58.97%, transparent 66.67%, var(--lane-teach) 66.67% 74.36%, transparent 74.36%, transparent 82.05%, var(--lane-teach) 82.05% 84.62%, transparent 84.62%, transparent 87.18%, var(--lane-teach) 87.18% 89.74%, transparent 89.74%, transparent 92.31%, var(--lane-teach) 92.31% 94.87%, transparent 94.87%, transparent 97.44%, var(--lane-teach) 97.44% 100.00%, transparent 100.00%);
   }
   .lane-both .path-org::after {                          /* the lower dot, on the Teaching line */
     content: ""; position: absolute; left: 0; bottom: calc(0.5rem - 0.4rem); width: 0.8rem; height: 0.8rem; border-radius: 50%;
@@ -2098,7 +2098,7 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 /* 1024–1279px: columns are narrow, so years stay on one line in a slightly smaller size,
    and the Resume link gets more room below the Teaching text */
 @media (min-width: 64rem) and (max-width: 79.99rem) {
-  .path-roles { column-gap: 0.25rem; }
+  .path-roles { column-gap: 0.5rem; }
   .lane-both { padding-left: 1rem; }
   .path-years { font-size: 0.8125rem; white-space: nowrap; }
   .path-org { font-size: 0.9375rem; }
