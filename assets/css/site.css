@@ -2086,7 +2086,7 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
   .lane-both::before { top: calc(0.5rem - 0.4rem); background: var(--lane-eng); }
   .lane-both::after {
     content: ""; position: absolute; left: calc(0.4rem - 3px); top: 0.5rem; bottom: 0.5rem; width: 6px; border-radius: 3px;
-    background: linear-gradient(var(--lane-eng), var(--lane-teach));
+    background: linear-gradient(var(--lane-eng) 50%, var(--lane-teach) 50%);   /* split, not a blend: both at the same time */
   }
   .lane-both .path-org::after {                          /* the lower dot, on the Teaching line */
     content: ""; position: absolute; left: 0; bottom: calc(0.5rem - 0.4rem); width: 0.8rem; height: 0.8rem; border-radius: 50%;
