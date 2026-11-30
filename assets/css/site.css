@@ -2017,21 +2017,21 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 .fightrons + .quotes { border-top: 0; padding-top: 0; }
 /* ==== Revision 2, round 4: career path diagram on Home (brief v41) ==== */
 /* Order, not scale. Each role: company and years; the job title is read out to screen readers.
-   Two colours make the two tracks obvious: Engineering in ink (the bold text colour), Teaching in mustard.
-   Wide screens: two lane lines, a dot per role on its lane, and a bar joining the lanes (ink to mustard) for roles
+   Two colours make the two tracks obvious: Engineering in mustard, Teaching in ink (the bold text colour) (Ravi, 30 Nov).
+   Wide screens: two lane lines, a dot per role on its lane, and a bar joining the lanes (half mustard, half ink) for roles
    that were both. Phones and tablets: one vertical line with a coloured dot and lane tag per role. */
-.path { --lane-eng: var(--color-text-bold); --lane-teach: var(--color-fill); }
+.path { --lane-eng: var(--color-fill); --lane-teach: var(--color-text-bold); }
 .path .path-chart { position: relative; margin-top: var(--space-6); }
 .path-roles { margin: 0; padding: 0; list-style: none; }
 .path-role { position: relative; }
 .path-org { font-weight: 700; line-height: 1.3; color: var(--color-text-bold); }
 .path-years { font-size: 0.875rem; color: var(--color-muted); }
 .path-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; }
-.lane-eng .path-tag { color: var(--color-text-bold); }
-.lane-teach .path-tag, .lane-both .path-tag { color: var(--color-accent); }
+.lane-eng .path-tag, .lane-both .path-tag { color: var(--color-accent); }
+.lane-teach .path-tag { color: var(--color-text-bold); }
 .path-lane-label { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-.path-lane-eng { color: var(--color-text-bold); }
-.path-lane-teach { color: var(--color-accent); }
+.path-lane-eng { color: var(--color-accent); }
+.path-lane-teach { color: var(--color-text-bold); }
 .path-more { margin: var(--space-5) 0 0; font-weight: 600; }
 .path-more a { color: var(--color-accent); text-decoration: none; }
 .path-more .card-arrow { display: inline-block; transition: transform var(--duration-fast) ease; }
@@ -2075,13 +2075,13 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
     content: ""; position: absolute; left: 0; width: 0.8rem; height: 0.8rem; border-radius: 50%;
     border: 2px solid var(--color-bg); box-sizing: content-box; transform: translate(-2px, -2px); z-index: 1;
   }
-  /* Engineering: text above the line, ink dot on the line */
+  /* Engineering: text above the line, mustard dot on the line */
   .lane-eng { grid-row: 1 / 3; justify-content: flex-end; padding-bottom: 1.2rem; padding-left: 0; }
   .lane-eng::before { bottom: calc(0.5rem - 0.4rem - 2px); background: var(--lane-eng); transform: translate(-2px, 0); }
-  /* Teaching: mustard dot on the line, text below it */
+  /* Teaching: ink dot on the line, text below it */
   .lane-teach { grid-row: 4 / 6; justify-content: flex-start; padding-top: 1.2rem; padding-left: 0; }
   .lane-teach::before { top: calc(0.5rem - 0.4rem); background: var(--lane-teach); }
-  /* Both: a bar from the Engineering line (ink) to the Teaching line (mustard), text beside it */
+  /* Both: a bar from the Engineering line (mustard) to the Teaching line (ink), text beside it */
   .lane-both { grid-row: 2 / 5; justify-content: center; }
   .lane-both::before { top: calc(0.5rem - 0.4rem); background: var(--lane-eng); }
   .lane-both::after {
