@@ -2042,7 +2042,10 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 @media (max-width: 63.99rem) {
   .path-lane-label { display: none; }
   .path-roles { position: relative; display: flex; flex-direction: column-reverse; gap: var(--space-4); padding-left: 1.5rem; }   /* newest first on phones (Ravi, 30 Nov) */
-  .path-roles::before { content: ""; position: absolute; left: calc(0.4rem - 1px); top: 0.5rem; bottom: 0.5rem; width: 4px; border-radius: 2px; background: var(--color-rule); }
+  .path-roles::before { content: ""; position: absolute; left: calc(0.4rem - 1px); top: 0.2rem; bottom: 0.5rem; width: 4px; border-radius: 0 0 2px 2px; background: var(--color-muted); }
+  .path-chart { position: relative; padding-top: 0.5rem; }
+  /* arrowhead at the top of the line: newest at the top */
+  .path-chart::before { content: ""; position: absolute; left: calc(0.4rem - 0.45rem + 1px); top: -0.25rem; border-left: 0.45rem solid transparent; border-right: 0.45rem solid transparent; border-bottom: 0.75rem solid var(--color-muted); }
   .path-role { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); align-items: baseline; }
   .path-role::before { content: ""; position: absolute; left: -1.5rem; top: 0.35rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid var(--color-bg); box-sizing: content-box; transform: translateX(-1px); }
   .lane-eng::before { background: var(--lane-eng); }
@@ -2056,18 +2059,26 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 
 /* Wide screens */
 @media (min-width: 64rem) {
-  .path-chart { display: grid; grid-template-columns: 7rem minmax(0, 1fr); }
+  .path-chart { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); }
   .path-tag { display: none; }
   .path-lane-label { grid-column: 1; position: absolute; left: 0; transform: translateY(-50%); }
   .path-lane-eng { top: 6.5rem; }
   .path-lane-teach { top: 14rem; }
   .path-roles {
     grid-column: 2; position: relative;
-    display: grid; grid-template-columns: minmax(0, 0.8fr) repeat(6, minmax(0, 1.12fr)) minmax(0, 1.05fr); column-gap: 1rem;   /* the six middle roles get more room (Ravi, 30 Nov) */
+    display: grid; grid-template-columns: minmax(0, 0.9fr) repeat(6, minmax(0, 1.2fr)) minmax(0, 1.05fr); column-gap: 1rem;   /* the six middle roles get the most room (Ravi, 30 Nov) */
+    padding-left: 2rem; padding-right: 1.25rem;   /* a lead-in before Sedulous; room for the arrowheads after Optivo */
     grid-template-rows: 6rem 1rem 6.5rem 1rem 5rem;
   }
   /* the two lane lines, in their colours, at the middle of rows 2 and 4 */
-  .path-roles::before, .path-roles::after { content: ""; position: absolute; left: -0.25rem; right: 0; height: 4px; border-radius: 2px; }
+  .path-roles::before, .path-roles::after { content: ""; position: absolute; left: -0.25rem; right: 0.6rem; height: 4px; border-radius: 2px 0 0 2px; }
+  /* arrowheads at the end of each lane: time runs left to right */
+  .path-chart::before, .path-chart::after {
+    content: ""; position: absolute; right: 0; width: 0; height: 0; transform: translateY(-50%);
+    border-top: 0.45rem solid transparent; border-bottom: 0.45rem solid transparent; border-left: 0.75rem solid;
+  }
+  .path-chart::before { top: 6.5rem; border-left-color: var(--lane-eng); }
+  .path-chart::after { top: 14rem; border-left-color: var(--lane-teach); }
   .path-roles::before { top: calc(6.5rem - 2px); background: var(--lane-eng); }
   .path-roles::after { top: calc(14rem - 2px); background: var(--lane-teach); }
   .path-role { grid-column: var(--col); display: flex; flex-direction: column; padding-left: 1.1rem; }
@@ -2094,11 +2105,12 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
   }
   /* current role: a ring around the dot */
   .path-now::before { box-shadow: 0 0 0 2px var(--lane-eng); }
+  .path-years { white-space: nowrap; }
 }
 /* 1024–1279px: columns are narrow, so years stay on one line in a slightly smaller size,
    and the Resume link gets more room below the Teaching text */
 @media (min-width: 64rem) and (max-width: 79.99rem) {
-  .path-roles { column-gap: 0.5rem; }
+  .path-roles { column-gap: 0.5rem; padding-left: 1.5rem; }
   .lane-both { padding-left: 1rem; }
   .path-years { font-size: 0.8125rem; white-space: nowrap; }
   .path-org { font-size: 0.9375rem; }
