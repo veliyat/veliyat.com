@@ -2017,15 +2017,21 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 .fightrons + .quotes { border-top: 0; padding-top: 0; }
 /* ==== Revision 2, round 4: career path diagram on Home (brief v41) ==== */
 /* Order, not scale. Each role: company and years; the job title is read out to screen readers.
-   Wide screens: two lane lines (Engineering, Teaching), a dot per role on its lane, and a mustard bar joining
-   the lanes for roles that were both. Phones and tablets: one vertical line with a small lane tag per role. */
+   Two colours make the two tracks obvious: Engineering in ink (the bold text colour), Teaching in mustard.
+   Wide screens: two lane lines, a dot per role on its lane, and a bar joining the lanes (ink to mustard) for roles
+   that were both. Phones and tablets: one vertical line with a coloured dot and lane tag per role. */
+.path { --lane-eng: var(--color-text-bold); --lane-teach: var(--color-fill); }
 .path .path-chart { position: relative; margin-top: var(--space-6); }
 .path-roles { margin: 0; padding: 0; list-style: none; }
 .path-role { position: relative; }
 .path-org { font-weight: 700; line-height: 1.3; color: var(--color-text-bold); }
 .path-years { font-size: 0.875rem; color: var(--color-muted); }
-.path-tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; color: var(--color-accent); }
-.path-lane-label { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+.path-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; }
+.lane-eng .path-tag { color: var(--color-text-bold); }
+.lane-teach .path-tag, .lane-both .path-tag { color: var(--color-accent); }
+.path-lane-label { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.path-lane-eng { color: var(--color-text-bold); }
+.path-lane-teach { color: var(--color-accent); }
 .path-more { margin: var(--space-5) 0 0; font-weight: 600; }
 .path-more a { color: var(--color-accent); text-decoration: none; }
 .path-more .card-arrow { display: inline-block; transition: transform var(--duration-fast) ease; }
@@ -2036,10 +2042,13 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 @media (max-width: 63.99rem) {
   .path-lane-label { display: none; }
   .path-roles { position: relative; display: grid; gap: var(--space-4); padding-left: 1.5rem; }
-  .path-roles::before { content: ""; position: absolute; left: 0.4rem; top: 0.5rem; bottom: 0.5rem; width: 2px; background: var(--color-rule); }
+  .path-roles::before { content: ""; position: absolute; left: calc(0.4rem - 1px); top: 0.5rem; bottom: 0.5rem; width: 4px; border-radius: 2px; background: var(--color-rule); }
   .path-role { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); align-items: baseline; }
-  .path-role::before { content: ""; position: absolute; left: -1.5rem; top: 0.35rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid var(--color-fill); background: var(--color-bg); box-sizing: border-box; }
-  .path-now::before, .lane-both::before { background: var(--color-fill); }
+  .path-role::before { content: ""; position: absolute; left: -1.5rem; top: 0.35rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid var(--color-bg); box-sizing: content-box; transform: translateX(-2px); }
+  .lane-eng::before { background: var(--lane-eng); }
+  .lane-teach::before { background: var(--lane-teach); }
+  .lane-both::before { background: linear-gradient(var(--lane-eng) 50%, var(--lane-teach) 50%); }
+  .path-now::before { box-shadow: 0 0 0 2px var(--lane-eng); }
   .path-org { grid-column: 1; }
   .path-tag { grid-column: 2; grid-row: 1; }
   .path-years { grid-column: 1 / -1; }
@@ -2057,29 +2066,32 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
     display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 0.5rem;
     grid-template-rows: 6rem 1rem 5rem 1rem 5rem;
   }
-  /* the two lane lines, at the middle of rows 2 and 4 */
-  .path-roles::before, .path-roles::after { content: ""; position: absolute; left: -1rem; right: 0; height: 2px; background: var(--color-rule); }
-  .path-roles::before { top: calc(6.5rem - 1px); }
-  .path-roles::after { top: calc(12.5rem - 1px); }
+  /* the two lane lines, in their colours, at the middle of rows 2 and 4 */
+  .path-roles::before, .path-roles::after { content: ""; position: absolute; left: -0.25rem; right: 0; height: 4px; border-radius: 2px; }
+  .path-roles::before { top: calc(6.5rem - 2px); background: var(--lane-eng); }
+  .path-roles::after { top: calc(12.5rem - 2px); background: var(--lane-teach); }
   .path-role { grid-column: var(--col); display: flex; flex-direction: column; padding-left: 1.1rem; }
   .path-role::before {                                   /* the dot */
     content: ""; position: absolute; left: 0; width: 0.8rem; height: 0.8rem; border-radius: 50%;
-    border: 2px solid var(--color-fill); background: var(--color-bg); box-sizing: border-box; z-index: 1;
+    border: 2px solid var(--color-bg); box-sizing: content-box; transform: translate(-2px, -2px); z-index: 1;
   }
-  .path-now::before { background: var(--color-fill); }
-  /* Engineering: text above the line, dot on the line */
+  /* Engineering: text above the line, ink dot on the line */
   .lane-eng { grid-row: 1 / 3; justify-content: flex-end; padding-bottom: 1.3rem; }
-  .lane-eng::before { bottom: calc(0.5rem - 0.4rem); }
-  /* Teaching: dot on the line, text below it */
+  .lane-eng::before { bottom: calc(0.5rem - 0.4rem - 2px); background: var(--lane-eng); transform: translate(-2px, 0); }
+  /* Teaching: mustard dot on the line, text below it */
   .lane-teach { grid-row: 4 / 6; justify-content: flex-start; padding-top: 1.3rem; }
-  .lane-teach::before { top: calc(0.5rem - 0.4rem); }
-  /* Both: a mustard bar from one lane to the other, text beside it */
+  .lane-teach::before { top: calc(0.5rem - 0.4rem); background: var(--lane-teach); }
+  /* Both: a bar from the Engineering line (ink) to the Teaching line (mustard), text beside it */
   .lane-both { grid-row: 2 / 5; justify-content: center; }
-  .lane-both::before { top: calc(0.5rem - 0.4rem); background: var(--color-fill); }
+  .lane-both::before { top: calc(0.5rem - 0.4rem); background: var(--lane-eng); }
   .lane-both::after {
-    content: ""; position: absolute; left: calc(0.4rem - 2px); top: 0.5rem; bottom: 0.5rem; width: 4px; border-radius: 2px; background: var(--color-fill);
+    content: ""; position: absolute; left: calc(0.4rem - 3px); top: 0.5rem; bottom: 0.5rem; width: 6px; border-radius: 3px;
+    background: linear-gradient(var(--lane-eng), var(--lane-teach));
   }
   .lane-both .path-org::after {                          /* the lower dot, on the Teaching line */
-    content: ""; position: absolute; left: 0; bottom: calc(0.5rem - 0.4rem); width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--color-fill);
+    content: ""; position: absolute; left: 0; bottom: calc(0.5rem - 0.4rem); width: 0.8rem; height: 0.8rem; border-radius: 50%;
+    border: 2px solid var(--color-bg); box-sizing: content-box; transform: translate(-2px, 2px); background: var(--lane-teach); z-index: 1;
   }
+  /* current role: a ring around the dot */
+  .path-now::before { box-shadow: 0 0 0 2px var(--lane-eng); }
 }
