@@ -2114,3 +2114,37 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
   .path-now .path-years { white-space: normal; }   /* last column: "2025 – present" may wrap */
 }
 @media (min-width: 64rem) { .path-more { margin-top: var(--space-6); } }
+/* ==== Revision 2, round 5: career path, three fixes (brief v42) ==== */
+/* 1. Training lane in slate (Ravi, 30 Nov): warm mustard and cool slate read as two tracks.
+      Light #475569 (7.3:1 on the page). Dark #8391a7 (6.2:1): near-white outshone mustard, so it stays below mustard's brightness.
+      Print stays black and white. */
+.path { --lane-teach: #475569; }
+@media (prefers-color-scheme: dark) {
+  .path { --lane-teach: #8391a7; }
+}
+@media print { .path { --lane-teach: #000000; } }
+.path-lane-teach, .lane-teach .path-tag { color: var(--lane-teach); }
+/* 2. The current role shows its title: the one fact a recruiter looks for. Past roles keep company and years only. */
+.path-title-now { font-size: 0.875rem; font-weight: 600; color: var(--color-accent); line-height: 1.3; }
+/* 3. A key under the chart: names the three marks and gives away the Morse code. */
+.path-key { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-5) 0 0; font-size: 0.875rem; color: var(--color-muted); }
+.key-item { display: inline-flex; align-items: center; gap: 0.5rem; }
+.key-mark { display: inline-block; flex: none; }
+.key-eng, .key-teach { width: 0.7rem; height: 0.7rem; border-radius: 50%; }
+.key-eng { background: var(--lane-eng); }
+.key-teach { background: var(--lane-teach); }
+.key-both { width: 3px; height: 1.1rem; background: linear-gradient(to bottom, var(--lane-eng) 0 22%, transparent 22% 34%, var(--lane-eng) 34% 46%, transparent 46% 56%, var(--lane-teach) 56% 78%, transparent 78% 88%, var(--lane-teach) 88% 100%); }
+@media print { .path-key { color: #000; } }
+/* Phones and tablets: no dashed line there (each role has a tag instead), so no key */
+@media (max-width: 63.99rem) {
+  .path-key { display: none; }
+  .path-title-now { grid-column: 1 / -1; }
+}
+@media (min-width: 64rem) {
+  /* tags were hidden outright; keep them for screen readers so each role's track is read out */
+  .path-tag { display: block; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .path-key { margin-top: var(--space-5); padding-left: calc(7.75rem + 2rem); }
+}
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .path-key { padding-left: calc(7.75rem + 1.5rem); }
+}
