@@ -2192,3 +2192,21 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
     background: linear-gradient(to right, transparent 0.00%, var(--lane-eng) 0.00% 7.69%, transparent 7.69%, transparent 10.26%, var(--lane-eng) 10.26% 12.82%, transparent 12.82%, transparent 15.38%, var(--lane-eng) 15.38% 17.95%, transparent 17.95%, transparent 20.51%, var(--lane-eng) 20.51% 23.08%, transparent 23.08%, transparent 30.77%, var(--lane-eng) 30.77% 38.46%, transparent 38.46%, transparent 41.03%, var(--lane-eng) 41.03% 48.72%, transparent 48.72%, transparent 51.28%, var(--lane-teach) 51.28% 58.97%, transparent 58.97%, transparent 66.67%, var(--lane-teach) 66.67% 74.36%, transparent 74.36%, transparent 82.05%, var(--lane-teach) 82.05% 84.62%, transparent 84.62%, transparent 87.18%, var(--lane-teach) 87.18% 89.74%, transparent 89.74%, transparent 92.31%, var(--lane-teach) 92.31% 94.87%, transparent 94.87%, transparent 97.44%, var(--lane-teach) 97.44% 100.00%, transparent 100.00%);
   }
 }
+
+/* ==== Revision 2, round 7: Teaching, B19 companies as course cards (brief v44) ==== */
+/* 17 identical company tiles read like name-dropping (Ravi, 1 Dec). Now one card per course (mustard tint, no counts),
+   with the companies as pills, best-known first; no years (they can't be pinned per course). The biggest course
+   (React) spans two columns on wide screens. */
+.cc-list { display: grid; gap: var(--space-4); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+@media (min-width: 48rem) { .cc-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 64rem) { .cc-list { grid-template-columns: repeat(3, 1fr); } .cc:first-child { grid-column: span 2; } }
+.cc { padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + 2px); border-radius: var(--radius-md, 10px); background: var(--color-accent-subtle); border-left: 4px solid var(--color-fill); }
+.cc-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+.cc-name { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--color-text-bold); }
+.cc-teams { margin-top: var(--space-3); gap: 0.4rem; }
+.cc-teams .chip { padding: 0.3rem 0.75rem; border-radius: var(--radius-pill); font-size: 0.9rem; background: var(--color-bg); }
+.team-where { color: var(--color-muted); font-size: 0.9em; }
+.training-note a { color: var(--color-accent); }
+@media print {
+  .cc { background: none; border-left-color: #000; padding: 4pt 0 4pt 8pt; break-inside: avoid; }
+}
