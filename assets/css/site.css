@@ -2449,3 +2449,20 @@ main p a:hover, main li a:not([class]):hover { text-decoration-thickness: 2px; t
   .video-pair > .section { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; align-content: start; }
   .video-pair .video-grid { grid-row: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ==== Revision 2, round 17: Resume projects and focus rings (brief v55) ==== */
+
+/* Resume, Projects (screens only; print unchanged): AI Coding Tutor first and full width, the other four two by two. */
+@media screen and (min-width: 48rem) {
+  .proj-list > .proj-item:first-child { grid-column: 1 / -1; }
+}
+@media screen and (min-width: 64rem) {
+  .proj-list > .proj-item:first-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
+  .proj-list > .proj-item:first-child > .proj-head,
+  .proj-list > .proj-item:first-child > p { grid-column: 1; }
+  .proj-list > .proj-item:first-child > .proj-foot { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; padding-top: 0; align-self: center; }
+}
+
+/* Focus rings: one style everywhere (3px accent, 3px gap). The Contact email keeps its wider gap for its large text. */
+.btn-hero:focus-visible { outline-width: 3px; }
+.path-link:focus-visible { outline-width: 3px; outline-offset: 3px; }
