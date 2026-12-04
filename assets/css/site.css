@@ -2348,3 +2348,82 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
   .xp-list { gap: 5pt; }
   .rsec { margin-top: 8pt; }
 }
+
+/* ==== Revision 2, round 15: subtle interactions and Work chips (brief v53) ==== */
+/* Ravi, 4 Dec: "not too loud but they look good on the eye". Every hover effect has a keyboard (focus) twin,
+   each step stays at or under 0.2s, and reduced motion removes the movement. */
+
+/* 1. Work tools: four rows (label, then the chips on one line), Resume-style chips, no lines. */
+.stack-wide { grid-template-columns: 1fr !important; gap: var(--space-3); border-top: 0; }
+.stack-wide div { grid-template-columns: 9.5rem minmax(0, 1fr); align-items: center; gap: var(--space-3); border: 0; padding: 0; }
+.stack-wide .chip-list { margin: 0; }
+.stack-wide .chip { padding: 0.3rem 0.85rem; border-radius: var(--radius-pill); font-size: 0.9rem; line-height: 1.4; background: var(--color-surface); }
+@media (max-width: 39.99rem) { .stack-wide div { grid-template-columns: 1fr; gap: 0.4rem; align-items: start; } }
+
+/* 2. Menu: the current page keeps its 2px underline; a thin 1px line slides to the hovered or focused item
+      (mouse and trackpad only). Browsers without anchor positioning get a thin line that grows under each item. */
+@media (hover: hover) and (pointer: fine) {
+  @supports (anchor-name: --a) {
+    .site-nav ul { position: relative; }
+    .site-nav a[aria-current="page"] { anchor-name: --nav-current; }
+    .site-nav li:hover > a, .site-nav li:has(a:focus-visible) > a { anchor-name: --nav-hover; }
+    .site-nav ul::after {
+      content: ""; position: absolute; height: 1px; bottom: -1px; background: var(--color-accent); pointer-events: none;
+      position-anchor: --nav-current; left: calc(anchor(left) + 0.25rem); right: calc(anchor(right) + 0.25rem);
+      transition: left 0.2s ease-out, right 0.2s ease-out;
+    }
+    .site-nav ul:has(a:hover)::after, .site-nav ul:has(a:focus-visible)::after { position-anchor: --nav-hover; }
+  }
+  @supports not (anchor-name: --a) {
+    .site-nav a::before { content: ""; position: absolute; left: 0.25rem; right: 0.25rem; bottom: -1px; height: 1px; background: var(--color-accent); transform: scaleX(0); transition: transform 0.18s ease-out; }
+    .site-nav a:hover::before, .site-nav a:focus-visible::before { transform: scaleX(1); }
+  }
+}
+
+/* 3. Next cards: the Contact chevrons replace the arrow, with the same wave. */
+.next-card { padding-right: calc(var(--space-5) + 0.5rem); }
+.next-card .chevrons { width: 1.5rem; height: 1rem; }
+.next-card .chevrons path { fill: var(--color-accent); }
+.next-card:hover .chevrons path, .next-card:focus-visible .chevrons path { opacity: 1; transition-duration: 0.16s; }
+.next-card:hover .chevrons .c3, .next-card:focus-visible .chevrons .c3 { transform: translateX(0); transition-delay: 0s; }
+.next-card:hover .chevrons .c2, .next-card:focus-visible .chevrons .c2 { transform: translateX(7px); transition-delay: 0.07s; }
+.next-card:hover .chevrons .c1, .next-card:focus-visible .chevrons .c1 { transform: translateX(14px); transition-delay: 0.14s; }
+
+/* 4. Career path: each role links to its Resume entry; on wide screens a bubble with the title and one line
+      appears on hover or focus (above for Engineering and "both" roles, below for Training, right-aligned for the
+      current role) and the dot grows slightly. Dark bubble in light mode; dark grey with a thin border in dark mode. */
+.path-bubble { display: none; }
+.path-link { position: absolute; inset: 0; z-index: 2; border-radius: 6px; }
+@media (min-width: 64rem) {
+  .path-bubble {
+    display: block; position: absolute; z-index: 3; left: 0.2rem; width: 15rem; padding: 0.6rem 0.8rem; border-radius: 8px;
+    background: var(--color-text-bold); color: var(--color-bg); font-size: 0.85rem; line-height: 1.4; font-weight: 400;
+    box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.35);
+    opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+  }
+  .path-bubble strong { display: block; margin-bottom: 0.15rem; font-weight: 700; }
+  .path-bubble::after { content: ""; position: absolute; left: 0.9rem; width: 10px; height: 10px; background: inherit; transform: rotate(45deg); }
+  .lane-eng .path-bubble, .lane-both .path-bubble { bottom: calc(100% + 0.6rem); }
+  .lane-eng .path-bubble::after, .lane-both .path-bubble::after { bottom: -5px; }
+  .lane-teach .path-bubble { top: calc(100% + 0.6rem); }
+  .lane-teach .path-bubble::after { top: -5px; }
+  .path-now .path-bubble { left: auto; right: 0; }
+  .path-now .path-bubble::after { left: auto; right: 0.9rem; }
+  .path-role::before { transition: transform 0.15s ease-out; }
+  .path-role:hover .path-bubble, .path-role:focus-within .path-bubble { opacity: 1; transform: none; }
+  .path-role:hover::before, .path-role:focus-within::before { transform: scale(1.2); }
+  .path-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+}
+@media (min-width: 64rem) and (prefers-color-scheme: dark) {
+  .path-bubble { background: #262626; color: #e5e5e5; border: 1px solid rgba(255, 255, 255, 0.14); }
+}
+@media print { .path-bubble { display: none !important; } }
+
+/* 5. Links in body text: the underline thickens slightly on hover. */
+main p a, main li a:not([class]) { text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: text-decoration-thickness 0.15s ease-out, text-underline-offset 0.15s ease-out; }
+main p a:hover, main li a:not([class]):hover { text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav ul::after, .site-nav a::before, .path-bubble, .path-role::before { transition: none; }
+  .next-card .chevrons path { transform: none !important; }
+}
