@@ -2370,9 +2370,9 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
     .site-nav ul::after {
       content: ""; position: absolute; height: 1px; bottom: -1px; background: var(--color-accent); pointer-events: none;
       position-anchor: --nav-current; left: calc(anchor(left) + 0.25rem); right: calc(anchor(right) + 0.25rem);
-      transition: left 0.2s ease-out, right 0.2s ease-out;
+      transition: left 0.2s ease-out 0.25s, right 0.2s ease-out 0.25s;
     }
-    .site-nav ul:has(a:hover)::after, .site-nav ul:has(a:focus-visible)::after { position-anchor: --nav-hover; }
+    .site-nav ul:has(li:hover)::after, .site-nav ul:has(a:focus-visible)::after { position-anchor: --nav-hover; transition-delay: 0s; }
   }
   @supports not (anchor-name: --a) {
     .site-nav a::before { content: ""; position: absolute; left: 0.25rem; right: 0.25rem; bottom: -1px; height: 1px; background: var(--color-accent); transform: scaleX(0); transition: transform 0.18s ease-out; }
