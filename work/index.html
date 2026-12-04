@@ -60,114 +60,94 @@
       <div class="hero-text">
         <span class="eyebrow">Work</span>
         <h1 id="work-heading">Engineering work</h1>
-        <p class="lede">Products I lead, client projects I built, and the code I teach with.</p>
+        <p class="lede">Products I lead and client projects I built.</p>
       </div>
     </section>
 
-    <article class="case case-project full" aria-labelledby="optivo-heading">
-      <header class="case-head">
-        <span class="eyebrow">Current role</span>
+    <article class="wk wk-optivo full" aria-labelledby="optivo-heading">
+      <header class="wk-head">
+        <span class="eyebrow">Current role · Tech Lead</span>
         <h2 id="optivo-heading">Optivo Health</h2>
+        <p class="wk-lede">Digital eye exam record software for independent optometry practices in South Africa, in its final stage before launch.</p>
       </header>
-      <div class="case-main">
-        <p>Optivo is digital eye exam record software for independent optometry practices in South Africa. It is in its final stage before launch.</p>
-        <p>I am the primary technical owner of the application.</p>
-        <p class="case-note"><strong>How I work:</strong> Claude Code supports design, implementation and review. Design decisions and code review stay with me.</p>
-        <ul class="case-actions">
-          <li><a class="btn btn-primary ext" href="https://www.optivohealth.com/product-tour" target="_blank" rel="noopener noreferrer">Take product tour<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-        </ul>
-      </div>
-      <div class="case-side">
-        <h3 class="case-label">What the product does</h3>
-        <ul class="ticks">
-          <li>Exams that follow the optometrist's own flow, built from modules that can be included or left out</li>
-          <li>Structured digital clinical records in place of paper and free-text notes</li>
-          <li>Reports and referrals created from the exam record and saved to the patient file</li>
-          <li>Feedback notes, scans, fundus photos and additional tests saved to the patient file, with next steps kept visible</li>
-          <li>AI dictation that turns the clinician's spoken notes into structured exam data and clinical notes</li>
-        </ul>
-      </div>
-      <div class="case-tools">
-        <h3 class="case-label">Tools</h3>
-        <ul class="chip-list" aria-label="Tools">
-          <li class="chip">React 18</li><li class="chip">TypeScript</li><li class="chip">Vite</li><li class="chip">Tailwind CSS</li><li class="chip">shadcn/ui</li><li class="chip">Radix UI</li><li class="chip">React Router</li><li class="chip">TanStack Query</li><li class="chip">Supabase</li><li class="chip">PostgreSQL</li><li class="chip">Google Speech-to-Text</li><li class="chip">Gemini on Vertex AI</li><li class="chip">Vitest</li><li class="chip">React Testing Library</li><li class="chip">Playwright</li>
-        </ul>
+      <div class="wk-grid">
+        <div class="wk-main">
+          <h3 class="case-label">What I do</h3>
+          <p>I designed and built the whole application, end to end, and I am its primary technical owner.</p>
+          <p class="case-note"><strong>How I work:</strong> Claude Code supports design, implementation and review. Design decisions and code review stay with me.</p>
+          <h3 class="case-label">What the product does</h3>
+          <ul class="ticks">
+            <li>Exams that follow the optometrist's own flow, built from modules that can be included or left out</li>
+            <li>Structured digital clinical records in place of paper and free-text notes</li>
+            <li>Reports and referrals created from the exam record and saved to the patient file</li>
+            <li>Feedback notes, scans, fundus photos and additional tests saved to the patient file, with next steps kept visible</li>
+            <li>AI dictation that turns the clinician's spoken notes into structured exam data and clinical notes</li>
+          </ul>
+          <ul class="case-actions"><li><a class="btn btn-primary ext" href="https://www.optivohealth.com/product-tour" target="_blank" rel="noopener noreferrer">Take product tour<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li></ul>
+        </div>
+        <div class="wk-side">
+          <figure class="flow" aria-labelledby="flow-title">
+          <p class="flow-title" id="flow-title">One feature up close: AI dictation</p>
+          <ol class="flow-steps">
+            <li><span class="flow-n">1</span><strong>Clinician speaks</strong><span>During the exam</span></li>
+            <li><span class="flow-n">2</span><strong>Speech to text</strong><span>Google Speech-to-Text</span></li>
+            <li><span class="flow-n">3</span><strong>AI structures it</strong><span>Gemini on Vertex AI</span></li>
+            <li class="flow-end"><span class="flow-n">4</span><strong>Exam record</strong><span>Structured exam data and clinical notes</span></li>
+          </ol>
+          <figcaption>From spoken notes to a structured exam record, so the clinician keeps eye contact with the patient.</figcaption>
+        </figure>
+          <dl class="stack"><div><dt>Frontend</dt><dd>React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, Radix UI, React Router, TanStack Query</dd></div><div><dt>Backend and data</dt><dd>Supabase, PostgreSQL</dd></div><div><dt>AI</dt><dd>Google Speech-to-Text, Gemini on Vertex AI</dd></div><div><dt>Testing</dt><dd>Vitest, React Testing Library, Playwright</dd></div></dl>
+        </div>
       </div>
     </article>
 
-    <article class="case case-project full" aria-labelledby="tutor-heading">
-      <header class="case-head">
-        <span class="eyebrow">Open source</span>
-        <h2 id="tutor-heading" class="has-status">AI Coding Tutor <span class="status-pill">In development</span></h2>
-      </header>
-      <div class="case-main">
-        <p>An adaptive AI programming tutor that teaches JavaScript step by step. I built it as an open-source demo project. It is part of <a href="/teaching/#fightrons-heading">Fightrons</a>, my initiative to help people become industry-ready developers.</p>
-        <p class="case-note"><strong>How it is organised:</strong> feature modules (auth, layout, lesson, editor, tutor), thin route pages, and a shared layer for UI components, utilities and types.</p>
-        <ul class="case-actions">
-          <li><a class="btn btn-primary ext" href="https://ai-coding-tutor-taupe.vercel.app/" target="_blank" rel="noopener noreferrer">Try AI Coding Tutor<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li><a class="btn btn-secondary ext" href="https://github.com/fightrons/ai-coding-tutor" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-        </ul>
-      </div>
-      <div class="case-side">
-        <h3 class="case-label">What it does</h3>
-        <ul class="ticks">
-          <li>Learners start without registering and can resume on any device with an access code</li>
-          <li>Lessons run in an in-browser code editor that executes JavaScript and checks each solution with automated tests</li>
-          <li>An AI tutor gives hints instead of answers, and offers help when a learner is stuck</li>
-        </ul>
-      </div>
-      <div class="case-tools">
-        <h3 class="case-label">Tools</h3>
-        <ul class="chip-list" aria-label="Tools">
-          <li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">Tailwind CSS</li><li class="chip">shadcn/ui</li><li class="chip">Supabase (Auth, Postgres with Row-Level Security, Edge Functions)</li><li class="chip">OpenAI GPT-4o-mini</li><li class="chip">Monaco Editor</li><li class="chip">Vitest</li><li class="chip">Playwright</li>
-        </ul>
+    <article class="wk wk-tutor full" aria-labelledby="tutor-heading">
+      <div class="wk-grid wk-grid-media">
+        <figure class="shot">
+          <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img src="/assets/img/work/ai-coding-tutor.jpg" width="1280" height="717" alt="AI Coding Tutor: a lesson on variables beside an in-browser code editor with Run Code and Ask Anu buttons." loading="lazy">
+        </figure>
+        <div class="wk-main">
+          <span class="eyebrow">Open source</span>
+          <h2 id="tutor-heading" class="has-status">AI Coding Tutor <span class="status-pill">In development</span></h2>
+          <p>An adaptive AI programming tutor that teaches JavaScript step by step. I built it as an open-source demo project. It is part of <a href="/teaching/#fightrons-heading">Fightrons</a>, my initiative to help people become industry-ready developers.</p>
+          <p class="case-note"><strong>How it is organised:</strong> feature modules (auth, layout, lesson, editor, tutor), thin route pages, and a shared layer for UI components, utilities and types.</p>
+          <ul class="ticks">
+            <li>Learners start without registering and can resume on any device with an access code</li>
+            <li>Lessons run in an in-browser code editor that executes JavaScript and checks each solution with automated tests</li>
+            <li>An AI tutor gives hints instead of answers, and offers help when a learner is stuck</li>
+          </ul>
+          <dl class="stack"><div><dt>Frontend</dt><dd>React, TypeScript, Tailwind CSS, shadcn/ui, Monaco Editor</dd></div><div><dt>Backend and data</dt><dd>Supabase: Auth, Postgres with Row-Level Security, Edge Functions</dd></div><div><dt>AI</dt><dd>OpenAI GPT-4o-mini</dd></div><div><dt>Testing</dt><dd>Vitest, Playwright</dd></div></dl>
+          <ul class="case-actions"><li><a class="btn btn-primary ext" href="https://ai-coding-tutor-taupe.vercel.app/" target="_blank" rel="noopener noreferrer">Try AI Coding Tutor<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="btn btn-secondary ext" href="https://github.com/fightrons/ai-coding-tutor" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li></ul>
+        </div>
       </div>
     </article>
 
-    <section class="section full" aria-labelledby="clients-heading">
+    <section class="section full wk-clients" aria-labelledby="clients-heading">
       <span class="eyebrow">Client projects</span>
       <h2 id="clients-heading">Built for clients</h2>
-      <div class="client-grid">
-        <article class="client-card">
-          <span class="project-label">Website</span>
-          <h3>Ompree Financial</h3>
-          <p class="case-meta"><span class="case-when">Freelance</span><span class="case-role">Developer</span></p>
-          <p>An informational website for a financial advisor in Aurora, Illinois, presenting planning and advisory services from retirement rollovers to estate planning.</p>
-          <ul class="chip-list" aria-label="Tools"><li class="chip">WordPress</li><li class="chip">Elementor</li></ul>
-          <p class="project-links"><a class="ext" href="https://ompreefinancial.com/" target="_blank" rel="noopener noreferrer">ompreefinancial.com<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
-        </article>
-        <article class="client-card">
-          <span class="project-label">Web app</span>
-          <h3>Option Automator</h3>
-          <p class="case-meta"><span class="case-when">Agile Infoways</span><span class="case-role">Project Lead</span></p>
-          <p>An AI-assisted options screener that ranks each trading day's opportunities against more than 140 criteria, for premium-selling, dividend, directional and stock-trading strategies. It started as a WordPress site and grew into the current app.</p>
-          <p>I led the project; my own coding on it was limited.</p>
-          <ul class="chip-list" aria-label="Tools"><li class="chip">D3.js</li><li class="chip">Cloudflare</li><li class="chip">WordPress</li></ul>
-          <p class="project-links"><a class="ext" href="https://www.optionautomator.com/" target="_blank" rel="noopener noreferrer">optionautomator.com<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
-        </article>
-        <article class="client-card">
-          <span class="project-label">Web app</span>
-          <h3>LeGuard</h3>
-          <p class="case-meta"><span class="case-when">Agile Infoways</span><span class="case-role">Project Lead</span></p>
-          <p>Real-time tracking of legal work and fees, giving legal departments live visibility into outside counsel's activity and spend. The app also serves iOS, Android, Mac and Windows clients.</p>
-          <p>I led the project and made the architecture and build decisions; my own coding on it was limited.</p>
-          <ul class="chip-list" aria-label="Tools"><li class="chip">CakePHP</li><li class="chip">jQuery</li><li class="chip">Ajax</li><li class="chip">MySQL</li></ul>
-          <p class="project-links"><a class="ext" href="https://www.leguard.com/" target="_blank" rel="noopener noreferrer">leguard.com<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section full" aria-labelledby="github-heading">
-      <span class="eyebrow">GitHub</span>
-      <h2 id="github-heading">Code on GitHub</h2>
-      <p class="section-intro">These are teaching projects I built for workshops and tutorials, not production applications.</p>
-      <ul class="repo-grid">
-        <li><a class="repo-card ext" href="https://github.com/veliyat/angular-8-shopping-cart" target="_blank" rel="noopener noreferrer"><span class="repo-name">angular-8-shopping-cart<span class="ext-arrow" aria-hidden="true">↗</span></span><span class="repo-desc">The code for my Angular shopping cart video series (TypeScript).</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-        <li><a class="repo-card ext" href="https://github.com/veliyat/task-manager-elegant" target="_blank" rel="noopener noreferrer"><span class="repo-name">task-manager-elegant<span class="ext-arrow" aria-hidden="true">↗</span></span><span class="repo-desc">React, Redux and Redux-Saga project used in corporate training.</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-        <li><a class="repo-card ext" href="https://github.com/veliyat/picstagram" target="_blank" rel="noopener noreferrer"><span class="repo-name">picstagram<span class="ext-arrow" aria-hidden="true">↗</span></span><span class="repo-desc">An Instagram-style photo sharing app in Laravel and MySQL, built as a workshop code-along.</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-        <li><a class="repo-card ext" href="https://github.com/veliyat/contact-manager-laravel" target="_blank" rel="noopener noreferrer"><span class="repo-name">contact-manager-laravel<span class="ext-arrow" aria-hidden="true">↗</span></span><span class="repo-desc">A contact manager with user and admin areas in Laravel and MySQL.</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-      </ul>
-      <p class="more"><a class="ext" href="https://github.com/veliyat" target="_blank" rel="noopener noreferrer">All repositories on GitHub<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+      <ol class="proj-rows">
+        <li class="proj">
+          <div class="proj-id"><span class="project-label">Web app</span><h3>Option Automator</h3><p class="proj-role">Agile Infoways · Project Lead</p></div>
+          <div class="proj-body"><p>An AI-assisted options screener that ranks each trading day's opportunities against more than 140 criteria, for premium-selling, dividend, directional and stock-trading strategies. It started as a WordPress site and grew into the current app.</p><p class="proj-did">Led the project, its architecture, build decisions and delivery.</p></div>
+          <div class="proj-meta"><p class="proj-stack">D3.js · Cloudflare · WordPress</p><p><a class="ext" href="https://www.optionautomator.com/" target="_blank" rel="noopener noreferrer">optionautomator.com<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p></div>
+        </li>
+        <li class="proj">
+          <div class="proj-id"><span class="project-label">Web app</span><h3>Browser-based digital signage</h3><p class="proj-role">Agile Infoways · Project Lead</p></div>
+          <div class="proj-body"><p>A client needed one publishing service that could put content on many screens at the same time. I proposed using browsers as the screens, with Socket.IO pushing content to them in real time: PDFs, slides, images and video, plus annotations drawn from a phone.</p></div>
+          <div class="proj-meta"><p class="proj-stack">Socket.IO · Browsers as displays</p></div>
+        </li>
+        <li class="proj">
+          <div class="proj-id"><span class="project-label">Web app</span><h3>LeGuard</h3><p class="proj-role">Agile Infoways · Project Lead</p></div>
+          <div class="proj-body"><p>Real-time tracking of legal work and fees, giving legal departments live visibility into outside counsel's activity and spend. The app also serves iOS, Android, Mac and Windows clients.</p><p class="proj-did">Led the project, its architecture, build decisions and delivery.</p></div>
+          <div class="proj-meta"><p class="proj-stack">CakePHP · jQuery · Ajax · MySQL</p><p><a class="ext" href="https://www.leguard.com/" target="_blank" rel="noopener noreferrer">leguard.com<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p></div>
+        </li>
+        <li class="proj">
+          <div class="proj-id"><span class="project-label">Website</span><h3>Ompree Financial</h3><p class="proj-role">Freelance · Developer</p></div>
+          <div class="proj-body"><p>An informational website for a financial advisor in Aurora, Illinois, presenting planning and advisory services from retirement rollovers to estate planning.</p></div>
+          <div class="proj-meta"><p class="proj-stack">WordPress · Elementor</p><p><a class="ext" href="https://ompreefinancial.com/" target="_blank" rel="noopener noreferrer">ompreefinancial.com<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p></div>
+        </li>
+      </ol>
     </section>
 
     <nav class="next-card-wrap full no-print" aria-label="Next page">
