@@ -2427,3 +2427,24 @@ main p a:hover, main li a:not([class]):hover { text-decoration-thickness: 2px; t
   .site-nav ul::after, .site-nav a::before, .path-bubble, .path-role::before { transition: none; }
   .next-card .chevrons path { transform: none !important; }
 }
+
+/* ==== Revision 2, round 16: Videos tidy (brief v54) ==== */
+.video-title { padding-bottom: var(--space-2); }
+.video-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: auto; padding: 0 var(--space-4) var(--space-4); }
+.video-card > .video-meta:last-child { margin-bottom: 0; }
+.video-meta .video-watch { padding: 0; margin: 0; }
+.video-meta .video-lang { margin: 0; }
+.video-card picture { display: block; overflow: hidden; }
+.video-card img { transition: transform 0.2s ease-out; }
+.video-card:hover img, .video-card:focus-visible img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .video-card img { transition: none; } .video-card:hover img, .video-card:focus-visible img { transform: none; } }
+/* Option C (Ravi, 4 Dec): from 40rem each video is a row, thumbnail left (never cropped), title and meta right;
+   two rows across from 64rem. Phones keep the stacked cards. */
+@media (min-width: 40rem) {
+  .video-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  .video-card { display: grid; grid-template-columns: 12rem minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: start; }
+  .video-card picture { grid-row: 1 / 3; align-self: center; }
+  .video-title { padding: var(--space-3) var(--space-4) var(--space-2); font-size: 0.95rem; }
+  .video-meta { padding-bottom: var(--space-3); align-self: end; }
+}
+@media (min-width: 64rem) { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
