@@ -2248,3 +2248,8 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
   .contact-xl-email { font-size: 20pt; color: #000; }
   .chevrons { display: none; }
 }
+
+/* ==== Revision 2, round 9: Fightrons off Home (brief v46) ==== */
+/* With Fightrons gone (Ravi, 4 Dec), Recommendations follows the tinted band directly; the band's edge is the
+   divider, so the extra rule above Recommendations goes. */
+.solved + .quotes { border-top: 0; }
