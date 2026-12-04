@@ -2211,3 +2211,39 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 @media print {
   .cc { background: none; border-left-color: #000; padding: 4pt 0 4pt 8pt; break-inside: avoid; }
 }
+
+/* ==== Revision 2, round 8: Home Contact as a large email with chevrons (brief v45) ==== */
+/* The old Contact band (heading, one line, four equal buttons) was forgettable (Ravi, 4 Dec). Now the email address
+   is the hero, set very large, followed by three mustard chevrons: the front one full colour, two fainter behind it.
+   On hover or keyboard focus they light up one after another, back to front, and spread forward: one short wave
+   that plays once and holds (about 0.3s in all; Ravi, 4 Dec: "hover should have some animation"). No underline. */
+.contact-xl { margin-top: var(--space-7); padding-block: var(--space-7); border-top: 1px solid var(--color-rule); }
+.contact-xl h2 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.03em; line-height: 1.05; }
+.contact-xl-lede { max-width: 34rem; margin: var(--space-3) 0 0; font-size: 1.125rem; color: var(--color-muted); }
+.contact-xl-email {
+  display: inline-flex; align-items: center; gap: 0.35em; margin-top: var(--space-5);
+  font-size: clamp(2.5rem, 6.5vw, 4.5rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1;
+  color: var(--color-text-bold); text-decoration: none; white-space: nowrap; flex-wrap: wrap;
+}
+.contact-xl-email:hover { color: var(--color-text-bold); }
+.contact-xl-email:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 6px; border-radius: 4px; }
+.chevrons { width: 0.9em; height: 0.6em; flex: none; margin-top: 0.08em; overflow: visible; }
+.chevrons path { fill: var(--color-fill); transition: transform 0.18s ease-out, opacity 0.18s ease-out; }
+.chevrons .c2 { opacity: 0.6; }
+.chevrons .c3 { opacity: 0.3; }
+/* hover / focus: a wave from back to front (c3, then c2, then c1), each step under 200ms; leaving resets at once */
+.contact-xl-email:hover .chevrons path, .contact-xl-email:focus-visible .chevrons path { opacity: 1; transition-duration: 0.16s; }
+.contact-xl-email:hover .chevrons .c3, .contact-xl-email:focus-visible .chevrons .c3 { transform: translateX(0); transition-delay: 0s; }
+.contact-xl-email:hover .chevrons .c2, .contact-xl-email:focus-visible .chevrons .c2 { transform: translateX(7px); transition-delay: 0.07s; }
+.contact-xl-email:hover .chevrons .c1, .contact-xl-email:focus-visible .chevrons .c1 { transform: translateX(14px); transition-delay: 0.14s; }
+/* phones and small tablets: a smaller address (Ravi, 4 Dec), still on one line down to 320px */
+@media (max-width: 47.99rem) { .contact-xl-email { font-size: 1.375rem; letter-spacing: -0.02em; } }
+@media (prefers-reduced-motion: reduce) { .chevrons path { transition: none; transform: none !important; } }
+.contact-xl-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-5) 0 0; padding: 0; list-style: none; font-weight: 600; }
+.contact-xl-links a { color: var(--color-text); text-decoration: none; }
+.contact-xl-links a:hover { color: var(--color-accent); }
+@media print {
+  .contact-xl { border-top-color: #000; }
+  .contact-xl-email { font-size: 20pt; color: #000; }
+  .chevrons { display: none; }
+}
