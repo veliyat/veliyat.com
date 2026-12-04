@@ -2312,3 +2312,31 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 .wk-tutor .wk-main .case-note { margin-top: var(--space-4); }
 @media (max-width: 63.99rem) { .wk-grid > .wk-side { order: -1; } }
 .proj:last-child { border-bottom: 0; }
+
+/* ==== Revision 2, round 12: teal Training lane and print fixes (brief v50) ==== */
+/* 1. Training colour: slate → teal (Ravi, 2 Dec, after feedback that slate underplayed the training side).
+      Light #0f766e (5.2:1 on the page), dark #2bb3a3 (7.6:1, level with mustard). Everything drawn with
+      --lane-teach follows: lane, arrowhead, dots, label, the Training half of "both" marks, the key mark. */
+.path { --lane-teach: #0f766e; }
+@media (prefers-color-scheme: dark) { .path { --lane-teach: #2bb3a3; } }
+
+/* 2. Print fixes (deferred since 30 Nov; Ravi, 4 Dec). */
+@media print {
+  /* Career path: print sets --color-fill to white, so the Engineering lane vanished. Engineering prints black,
+     Training mid-grey, and the lines and dots print even with "background graphics" off. */
+  .path { --lane-eng: #000000; --lane-teach: #777777; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .path * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Home band: its 100vmax shadow painted over the sections after it. No band in print. */
+  .band { background: none; box-shadow: none; clip-path: none; padding-block: 0; }
+
+  /* Work: the AI dictation diagram lost its circles and lines, and its tint printed. */
+  .flow { background: none; padding: 0; }
+  .flow-steps .flow-n { background: #000000; color: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .flow-steps li:not(.flow-end)::after { background: #000000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .flow-steps .flow-end .flow-n { box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #000000; }
+  .flow-title { color: #000000; }
+
+  /* Work: the tool-column rules and the client-list rule were drawn in the (white) fill colour. */
+  .stack-wide div, .proj-rows { border-top-color: #000000; }
+}
