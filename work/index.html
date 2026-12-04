@@ -96,34 +96,39 @@
           </ol>
           <figcaption>From spoken notes to a structured exam record, so the clinician keeps eye contact with the patient.</figcaption>
         </figure>
-          <dl class="stack"><div><dt>Frontend</dt><dd>React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, Radix UI, React Router, TanStack Query</dd></div><div><dt>Backend and data</dt><dd>Supabase, PostgreSQL</dd></div><div><dt>AI</dt><dd>Google Speech-to-Text, Gemini on Vertex AI</dd></div><div><dt>Testing</dt><dd>Vitest, React Testing Library, Playwright</dd></div></dl>
         </div>
       </div>
+      <dl class="stack stack-wide"><div><dt>Frontend</dt><dd><ul class="chip-list"><li class="chip">React 18</li><li class="chip">TypeScript</li><li class="chip">Vite</li><li class="chip">Tailwind CSS</li><li class="chip">shadcn/ui</li><li class="chip">Radix UI</li><li class="chip">React Router</li><li class="chip">TanStack Query</li></ul></dd></div><div><dt>Backend and data</dt><dd><ul class="chip-list"><li class="chip">Supabase</li><li class="chip">PostgreSQL</li></ul></dd></div><div><dt>AI</dt><dd><ul class="chip-list"><li class="chip">Google Speech-to-Text</li><li class="chip">Gemini on Vertex AI</li></ul></dd></div><div><dt>Testing</dt><dd><ul class="chip-list"><li class="chip">Vitest</li><li class="chip">React Testing Library</li><li class="chip">Playwright</li></ul></dd></div></dl>
     </article>
 
     <article class="wk wk-tutor full" aria-labelledby="tutor-heading">
-      <div class="wk-grid wk-grid-media">
-        <figure class="shot">
-          <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-          <img src="/assets/img/work/ai-coding-tutor.jpg" width="1280" height="717" alt="AI Coding Tutor: a lesson on variables beside an in-browser code editor with Run Code and Ask Anu buttons." loading="lazy">
-        </figure>
+      <header class="wk-head">
+        <span class="eyebrow">Open source</span>
+        <h2 id="tutor-heading" class="has-status">AI Coding Tutor <span class="status-pill">In development</span></h2>
+        <p class="wk-lede">An adaptive AI programming tutor that teaches JavaScript step by step. I built it as an open-source demo project. It is part of <a href="/teaching/#fightrons-heading">Fightrons</a>, my initiative to help people become industry-ready developers.</p>
+      </header>
+      <div class="wk-grid">
         <div class="wk-main">
-          <span class="eyebrow">Open source</span>
-          <h2 id="tutor-heading" class="has-status">AI Coding Tutor <span class="status-pill">In development</span></h2>
-          <p>An adaptive AI programming tutor that teaches JavaScript step by step. I built it as an open-source demo project. It is part of <a href="/teaching/#fightrons-heading">Fightrons</a>, my initiative to help people become industry-ready developers.</p>
-          <p class="case-note"><strong>How it is organised:</strong> feature modules (auth, layout, lesson, editor, tutor), thin route pages, and a shared layer for UI components, utilities and types.</p>
+          <h3 class="case-label">What it does</h3>
           <ul class="ticks">
             <li>Learners start without registering and can resume on any device with an access code</li>
             <li>Lessons run in an in-browser code editor that executes JavaScript and checks each solution with automated tests</li>
             <li>An AI tutor gives hints instead of answers, and offers help when a learner is stuck</li>
           </ul>
-          <dl class="stack"><div><dt>Frontend</dt><dd>React, TypeScript, Tailwind CSS, shadcn/ui, Monaco Editor</dd></div><div><dt>Backend and data</dt><dd>Supabase: Auth, Postgres with Row-Level Security, Edge Functions</dd></div><div><dt>AI</dt><dd>OpenAI GPT-4o-mini</dd></div><div><dt>Testing</dt><dd>Vitest, Playwright</dd></div></dl>
+          <p class="case-note"><strong>How it is organised:</strong> feature modules (auth, layout, lesson, editor, tutor), thin route pages, and a shared layer for UI components, utilities and types.</p>
           <ul class="case-actions"><li><a class="btn btn-primary ext" href="https://ai-coding-tutor-taupe.vercel.app/" target="_blank" rel="noopener noreferrer">Try AI Coding Tutor<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a class="btn btn-secondary ext" href="https://github.com/fightrons/ai-coding-tutor" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li></ul>
         </div>
+        <div class="wk-side">
+          <figure class="shot">
+          <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img src="/assets/img/work/ai-coding-tutor.jpg" width="1280" height="717" alt="AI Coding Tutor: a lesson on variables beside an in-browser code editor with Run Code and Ask Anu buttons." loading="lazy">
+        </figure>
+        </div>
       </div>
+      <dl class="stack stack-wide"><div><dt>Frontend</dt><dd><ul class="chip-list"><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">Tailwind CSS</li><li class="chip">shadcn/ui</li><li class="chip">Monaco Editor</li></ul></dd></div><div><dt>Backend and data</dt><dd><ul class="chip-list"><li class="chip">Supabase Auth</li><li class="chip">Postgres</li><li class="chip">Row-Level Security</li><li class="chip">Edge Functions</li></ul></dd></div><div><dt>AI</dt><dd><ul class="chip-list"><li class="chip">OpenAI GPT-4o-mini</li></ul></dd></div><div><dt>Testing</dt><dd><ul class="chip-list"><li class="chip">Vitest</li><li class="chip">Playwright</li></ul></dd></div></dl>
     </article>
 
-    <section class="section full wk-clients" aria-labelledby="clients-heading">
+<section class="section full wk-clients" aria-labelledby="clients-heading">
       <span class="eyebrow">Client projects</span>
       <h2 id="clients-heading">Built for clients</h2>
       <ol class="proj-rows">

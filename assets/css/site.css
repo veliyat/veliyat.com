@@ -2300,3 +2300,15 @@ main > .wrap-wide > *:not(.hero-home):not(.cards-grid):not(.video-section):not(.
 .proj-meta p { margin: 0; } .proj-meta p + p { margin-top: var(--space-2); }
 .proj-stack { font: 600 0.85rem/1.5 var(--font-mono, monospace); color: var(--color-text); }
 .flow-title { margin: 0 0 var(--space-4); font: 700 0.75rem/1.4 var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--color-accent); }
+
+/* round 11b (Ravi, 4 Dec): tools below the button across the full width, in four labelled columns of chips
+   (two on tablets, one on phones); AI Coding Tutor uses the same layout as Optivo; on phones and tablets the
+   diagram and the screenshot come straight after each section's short description; one rule before Next. */
+.stack-wide { margin-top: var(--space-6); gap: var(--space-4) var(--space-5); grid-template-columns: 1fr; }
+.stack-wide div { grid-template-columns: 1fr; gap: 0.35rem; align-content: start; border-top: 2px solid var(--color-fill); padding-top: var(--space-3); }
+@media (min-width: 40rem) { .stack-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .stack-wide { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stack-wide .chip-list { margin: 0.25rem 0 0; gap: 0.4rem; }
+.wk-tutor .wk-main .case-note { margin-top: var(--space-4); }
+@media (max-width: 63.99rem) { .wk-grid > .wk-side { order: -1; } }
+.proj:last-child { border-bottom: 0; }
